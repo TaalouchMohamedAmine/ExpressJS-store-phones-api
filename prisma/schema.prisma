@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Partner {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  phone     String
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  phones    Phone[]
+}
+model Phone {
+  id          Int      @id @default(autoincrement())
+  brand       String
+  model       String
+  condition   String
+  price       Float
+  storage     String
+  color       String
+  description String?
+  available   Boolean  @default(true)
+  partnerId   Int
+  partner     Partner  @relation(fields: [partnerId], references: [id])
+  createdAt   DateTime @default(now())
+}
